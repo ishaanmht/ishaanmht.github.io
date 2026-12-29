@@ -1,9 +1,13 @@
 # Ignore the contents of the _site directory
 _site/
+.jekyll-cache/
+.jekyll-metadata
 
 # Ignore the Gemfile that is generated
 Gemfile.lock
 
-# Ingore files created by npm
-node_modules
-package-lock.json
+# Private source material for the site (never publish)
+IGNORE_FOLDER/
+
+# macOS
+.DS_Store

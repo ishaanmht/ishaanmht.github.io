@@ -1,127 +1,289 @@
 ---
+layout: default
+title: "Ishaan Mehta"
 permalink: /
-title: ""
-author_profile: true
-redirect_from: 
+redirect_from:
   - /about/
   - /about.html
 ---
+{%- assign surfelfoam = site.publications | where: "slug", "surfelfoam" | first -%}
+<main id="main" tabindex="-1" markdown="1">
+<section class="wrap hero" markdown="1">
+<div class="hero-head" markdown="1">
 
-Hello! I’m Ishaan Mehta, a final-year Ph.D. candidate at [Toronto Metropolitan University (TMU)](https://www.torontomu.ca/), working with the [Robotics and Computer Vision Lab (RCVL)](https://sajad-saeedi.ca/team/).
+# Ishaan Mehta, PhD
+{: #ishaan-mehta-phd}
 
-My research spans robot learning, planning, perception, and multi-robot systems. I have 8+ years of experience developing autonomous robotic systems, including drones, self-driving cars, mobile robots, and robotic manipulators. My work covers the robotics stack from SLAM, 3D perception, and spatial mapping to manipulation planning, reinforcement learning, and multi-robot coordination. I am particularly interested in how deep learning can be combined with well-established classical and physics-informed methods to build robotic systems that are both adaptable and reliable.
+**Robotics and AI Researcher**<span class="sep"> · </span><span class="loc">Toronto, Canada</span>
+{: .role}
 
-My broader research interests include:
+</div>
+<div class="portrait"><img src="/images/ishaan-mehta.jpg" width="520" height="650" alt="Portrait of Ishaan Mehta"></div>
+<div class="hero-body" markdown="1">
 
-* Reinforcement learning for planning and decision-making
-* Manipulation, task sequencing, and motion planning
-* Multi-robot task allocation and distributed planning
-* SLAM, 3D Gaussian Splatting, and neural scene representations
-* Embodied and agentic AI for real-world robotic systems
+My goal is to build robots and robot teams that work reliably in unfamiliar environments without site-specific calibration.
+{: .goal}
 
-I have contributed to 11+ publications (including work under review), collaborated with 20+ researchers, and mentored students across robotics and AI projects. A recurring theme in my work is translating research ideas into practical systems through prototyping, rigorous evaluation, and real-robot validation.
+<ul class="links">
+<li><a href="/files/Ishaan_Mehta_Academic_CV.pdf">Academic CV</a></li>
+<li><a href="/files/Ishaan_Mehta_Resume.pdf">Résumé</a></li>
+<li><a href="{{ site.author.scholar }}">Google Scholar</a></li>
+<li><a href="{{ site.author.github }}">GitHub</a></li>
+<li><a href="{{ site.author.linkedin }}">LinkedIn</a></li>
+<li><a href="mailto:{{ site.author.email }}">Email</a></li>
+</ul>
 
-Most recently, I worked as a Machine Learning Associate at the Vector Institute, where I collaborated with Geomate on an agentic simulation pipeline for generating diverse, safety-critical autonomous-driving scenarios. Previously, I helped develop UV-disinfection mobile robots at RCVL for real-world deployment during the COVID-19 pandemic.
+## About me
+{: #about-me}
 
-I earned my Master of Engineering in Autonomous Robotics from the University of Toronto Institute for Aerospace Studies (UTIAS) and my Bachelor of Engineering in Mechatronics from Thapar University.
+I study how robots use what they see to decide what to do next. For a robotic arm, that might mean finding a better way to reach a set of objects after someone rearranges a workbench. For a team of mobile robots, it might mean building a shared map when each robot starts in a different room.
 
-You can find more details about my research, publications, and projects below.
-[**Download Resume →**](https://ishaanmht.github.io/files/Mehta_Ishaan_Resume_.pdf)
+I combine robot learning, optimization and 3D perception to tackle these problems. I earned my PhD at [Toronto Metropolitan University (TMU)](https://www.torontomu.ca/), where I worked with [Dr. Sajad Saeedi](https://sajad-saeedi.ca/) and [Dr. Sharareh Taghipour](https://www.torontomu.ca/mechanical-industrial-mechatronics/people/faculty/sharareh-taghipour/) in the Robotics and Computer Vision Lab. At the Vector Institute and Geomate, I also developed ways to test autonomous vehicles in simulated traffic.
 
-Selected Projects
-======
-<style>
-  .column-container {
-    display: flex;
-    align-items: flex-start;
-    margin-bottom: 20px;
-  }
-  
-  .column {
-    margin-right: 15px;
-  }
-  
-  .column img {
-    max-width: 125px;
-    height: auto;
-  }
-  
-  p {
-    margin: 0;
-  }
+**I’m exploring research scientist and research engineering roles in robotics and AI, as well as postdoctoral and faculty positions.** [Get in touch](mailto:{{ site.author.email }})
 
-  
-    \item \textbf{Ishaan Mehta}, Sharareh Taghipour, and Sajad Saeedi, “RTSP-Net: Reinforcement Learning-Based Robotic Task Sequencing for Robotic Manipulators in Obstacle-Rich Environments,” under review at \textit{IEEE Robotics and Automation Letters (RAL)}.
+</div>
+</section>
 
-    \item \textbf{Ishaan Mehta}, Junseo Kim, Sharareh Taghipour, and Sajad Saeedi, “M3RS: Multi-robot, Multi-objective, and Multi-mode Routing and Scheduling,” under review at the \textit{Journal of Field Robotics (JFR)}.
+<section class="wrap" markdown="1">
 
-    \item Christopher Kolios, \textbf{Ishaan Mehta}, Sasa Janjic, Yeganeh Bahoo, and Sajad Saeedi, “Pow3R-SLAM: Real-Time RGB-D SLAM with 3D Reconstruction Priors,” under review at \textit{International Conference on Robotics and Automation (ICRA) 2027}.
-</style>
+## Research
+{: #research}
 
-<div class="column-container">
-  <div class="column"><img src="http://ishaanmht.github.io/files/gifs/rtspnet.gif" width="125"></div>
-  <div class="column">
-    <p><b>RTSP-Net: Reinforcement Learning-Based Robotic Task Sequencing for Robotic Manipulators in Obstacle-Rich Environments</b>
-    <br> Submitted to IEEE Robotics and Automation Letters
-    <br><a href="https://sites.google.com/view/rtsp-net/" target="_blank" rel="noopener noreferrer">Paper</a>. <a href="https://sites.google.com/view/rtsp-net/" target="_blank" rel="noopener noreferrer">Project</a>.</p>
-  </div>
+<article class="row" markdown="1">
+
+### Task sequencing in novel workspaces
+{: #manipulation}
+
+<figure>
+<video class="frame" controls muted playsinline preload="none" width="960" height="540" poster="/assets/media/rtsp-net-setup1.jpg" aria-label="Side-by-side video of a Franka arm visiting 30 targets on two panels, ordered by RTSP-Net on the left and by the CTSP baseline on the right, with elapsed time shown for each">
+<source src="/assets/media/rtsp-net-setup1.mp4" type="video/mp4">
+<a href="/assets/media/rtsp-net-setup1.mp4">Download the video</a>
+</video>
+<figcaption>The same 30 targets, visited in a different order. In this setup, execution time fell from 117 to 92 seconds. The clip plays at 2× speed and ends just before the baseline finishes.</figcaption>
+</figure>
+<div class="row-body" markdown="1">
+
+A target can be close to a robot’s gripper yet require a long detour around an obstacle. I developed **RTSP-Net** to use the geometry of the scene to choose both the order in which an arm visits targets and the joint configuration it uses at each one.
+
+On a Franka arm visiting 30 targets, RTSP-Net cut execution time from 117 to 92 seconds in one setup and from 116 to 91 seconds in another, compared with the CTSP baseline. In simulation, we also tested the trained model on three new types of environments without retraining.
+
+[Preprint](https://arxiv.org/abs/2612.34494) · [Hardware demonstration](https://sites.google.com/view/rtsp-net/)
+{: .link-row}
+
+</div>
+</article>
+
+<article class="row" markdown="1">
+
+### Mapping unfamiliar environments with one robot or a team
+{: #mapping}
+
+<figure>
+<video class="frame" controls muted playsinline preload="none" width="960" height="540" poster="/assets/media/peersplat-alignment.jpg" aria-label="Two 3D point maps of the same office, one blue and one orange, each with a circular robot trajectory. The orange map rotates and shifts until both maps overlap.">
+<source src="/assets/media/peersplat-alignment.mp4" type="video/mp4">
+<a href="/assets/media/peersplat-alignment.mp4">Download the video</a>
+</video>
+<figcaption>PeerSplat: the robots begin in separate coordinate frames and estimate how their maps fit together.</figcaption>
+</figure>
+<div class="row-body" markdown="1">
+
+My work on simultaneous localization and mapping (SLAM) explores how robots can build and share 3D maps from incomplete observations.
+
+I contributed to **Pow3R-SLAM**, which uses a learned 3D reconstruction model to infer missing depth from camera images and available depth measurements while tracking the camera in real time. Across 24 benchmark sequences, it ran 1.6× faster than MASt3R-SLAM with 15% lower mean trajectory error.{% if surfelfoam %} In **SurfelFoam**, I worked on a representation that helps a planner distinguish observed free space from areas the robot has yet to explore.{% endif %}
+
+I also co-led **PeerSplat**, which lets robots build a shared map even when they start without knowing their positions relative to one another. The robots estimate how their local maps align and merge their 3D Gaussian representations without exchanging camera images.
+
+[Pow3R-SLAM preprint](https://arxiv.org/abs/2609.38054) · [Interactive maps](https://chriskolios.github.io/Pow3R-SLAM/) · [PeerSplat project](https://chriskolios.github.io/PeerSplat/) · [PeerSplat{% if surfelfoam %} and SurfelFoam{% endif %} (under review)](#manuscripts-under-review)
+{: .link-row}
+
+</div>
+</article>
+
+<article class="row" markdown="1">
+
+### Coordinating robot teams under time and energy limits
+{: #coordination}
+
+<figure>
+<a class="frame video-link" href="https://www.youtube.com/watch?v=_fRkirupQFU" data-youtube="_fRkirupQFU" data-title="Two robots disinfecting six tables with M³RS">
+<img src="/assets/media/m3rs-two-robots.jpg" width="960" height="540" loading="lazy" alt="Two mobile manipulators in a lab, each holding a lamp unit over a different table. On-screen labels read: Robot 1 disinfects Table 1 in mode 3, Robot 2 disinfects Table 5 in mode 3.">
+<span class="play">Play video</span>
+</a>
+<figcaption>Two robots share six tables, adjusting the service level at each table to meet the mission objective. The video plays at 5× speed on YouTube.</figcaption>
+</figure>
+<div class="row-body" markdown="1">
+
+A service robot can spend longer on one task to improve the quality of its work, but that leaves less time for the next task. I developed **M³RS** to make this trade-off explicit. The planner assigns tasks to robots, chooses routes and selects a service level for each task while respecting deadlines and battery limits.
+
+In synthetic case studies, M³RS improved on standard task allocation by 3–46% across mission metrics. A clustering-based column generation algorithm then cut computation time by 60% while matching or improving on the baseline solver’s solutions.
+
+We also tested the approach on simulated and physical robots. In one demonstration, two robots divided the work of disinfecting six tables and adjusted the time spent at each one to meet the mission objective.
+
+[Journal article](https://onlinelibrary.wiley.com/doi/10.1002/rob.70288) · [Simulation and hardware demonstrations](https://sites.google.com/view/g-robot/m3rs/)
+{: .link-row}
+
+</div>
+</article>
+
+<div class="outlook" markdown="1">
+
+### What I want to tackle next
+{: #next}
+
+How can a robot move from one site to another with minimal human setup? I’m especially interested in three questions.
+
+- **Efficient world representations.** What does a robot need to remember about its surroundings to plan effectively, and how compactly can it store and update that information?
+- **Real-time reasoning and planning.** How can robots, such as robotic arms, plan both their tasks and their paths in real time? When the world changes, how can they decide whether to act, revise the plan or gather more information?
+- **Coordination under limited communication.** How can robots decide what to share, when to send it and which teammates need it most?
+
+For example, if one robot finds a blocked corridor, it could send a small map update just to the teammates planning to use that route. I want to test how well these decisions transfer across sites by measuring setup time, human interventions and task completion.
+
+</div>
+</section>
+
+<section class="wrap" markdown="1">
+
+## Publications
+{: #publications}
+
+[Published papers](#published-papers) · [Preprints](#preprints) · [Manuscripts under review](#manuscripts-under-review) · [Google Scholar]({{ site.author.scholar }})
+{: .link-row}
+
+### Published papers
+{: #published-papers}
+
+{% include publication-list.html status="published" %}
+
+### Preprints
+{: #preprints}
+
+{% include publication-list.html status="preprint" %}
+
+### Manuscripts under review
+{: #manuscripts-under-review}
+
+{% include publication-list.html status="review" %}
+
+</section>
+
+<section class="wrap" markdown="1">
+
+## Experience
+{: #experience}
+
+<div class="entry" markdown="1">
+
+**Geomate** · Research Scientist, Simulation
+{: .entry-title}
+
+May–December 2026 · Part-time
+{: .entry-date}
+
+I built a pipeline that combines vision-language models, diffusion models and driving policies to generate and validate traffic scenarios for repeatable tests of autonomous vehicles.
+
+</div>
+<div class="entry" markdown="1">
+
+**Vector Institute** · Machine Learning Associate
+{: .entry-title}
+
+January–May 2026
+{: .entry-date}
+
+I led the development of a simulation pipeline with Geomate to generate safety-critical traffic scenarios and automate stress tests for autonomous driving systems.
+
+</div>
+<div class="entry" markdown="1">
+
+**Toronto Metropolitan University** · Robotics and Computer Vision Lab
+{: .entry-title}
+
+Doctoral Researcher, 2022–2026<br>Research Assistant, 2020–2022
+{: .entry-date}
+
+I developed methods for manipulation planning and multi-robot scheduling, and co-led work on collaborative mapping. Earlier, I led a five-person team that built a [mobile manipulator for disinfection](https://sites.google.com/view/g-robot/g-robot). Through Lab2Market, I interviewed 50+ stakeholders about where and how the system could be used.
+
+</div>
+<div class="entry" markdown="1">
+
+**Earlier work**
+{: .entry-title}
+
+2016–2020
+{: .entry-date}
+
+At the University of Toronto, I worked on vehicle control with AuToronto and deployed a vision system that helped quadrotors land on moving platforms during field trials. At IIT Delhi, I developed tools for teaching robot control and worked on a motion simulator for driver training.
+
 </div>
 
-<div class="column-container">
-  <div class="column"><img src="http://ishaanmht.github.io/files/gifs/powr.png" width="125"></div>
-  <div class="column">
-    <p><b>Pow3R-SLAM: Real-Time RGB-D SLAM with 3D Reconstruction Priors</b>
-    <br>Submitted to ICRA 2027
-    <br><a href="https://arxiv.org/abs/2609.38054" target="_blank" rel="noopener noreferrer">Paper</a>. <a href="https://chriskolios.github.io/Pow3R-SLAM/" target="_blank" rel="noopener noreferrer">Project</a>.</p>
-  </div>
+### Education
+{: #education}
+
+<div class="entry" markdown="1">
+
+**PhD**, Toronto Metropolitan University · Thesis: *Task Management for Service Robots*
+{: .entry-title}
+
+2026
+{: .entry-date}
+
 </div>
+<div class="entry" markdown="1">
 
+**MEng**, University of Toronto Institute for Aerospace Studies · Autonomous robotics
+{: .entry-title}
 
-<div class="column-container">
-  <div class="column"><img src="http://ishaanmht.github.io/files/gifs/splatunity.gif" width="125"></div>
-  <div class="column">
-    <p><b>SplatUnity: A Collaborative Online SLAM and Learning Framework with 3D Gaussian Splatting and Inter-Agent Pose Alignment</b>
-    <br>Submitted to IEEE Robotics and Automation Letters
-    <br><a href="https://sites.google.com/view/splatunity" target="_blank" rel="noopener noreferrer">Paper</a>. <a href="https://sites.google.com/view/splatunity" target="_blank" rel="noopener noreferrer">Project</a>.</p>
-  </div>
+2020
+{: .entry-date}
+
 </div>
+<div class="entry" markdown="1">
 
+**BE**, Thapar Institute of Engineering and Technology · Mechatronics
+{: .entry-title}
 
+2017
+{: .entry-date}
 
-<div class="column-container">
-  <div class="column"><img src="http://ishaanmht.github.io/files/gifs/m3rs.gif" width="125"></div>
-  <div class="column">
-    <p><b>M^3RS: Multi-robot, Multi-objective, and Multi-mode Routing and Scheduling</b>
-    <br>Journal of Field Robotics
-    <br><a href="https://arxiv.org/abs/2403.16275" target="_blank" rel="noopener noreferrer">Paper</a>. <a href="https://sites.google.com/view/g-robot/m3rs/" target="_blank" rel="noopener noreferrer">Project</a>.</p>
-  </div>
 </div>
+</section>
 
-<div class="column-container">
-  <div class="column"><img src="http://ishaanmht.github.io/files/imgs/panet.png" width="125"></div>
-  <div class="column">
-    <p><b>Pareto Frontier Approximation Network (PA-Net) to Solve Bi-objective TSP</b>
-    <br>IEEE International Conference on Automation Science and Engineering 2022
-    <br><i>Mexico City, Mexico</i>
-    <br><a href="https://arxiv.org/abs/2203.01298" target="_blank" rel="noopener noreferrer">Paper</a>. <a href="https://sites.google.com/view/pa-net-btsp" target="_blank" rel="noopener noreferrer">Project</a>.</p>
-  </div>
+<section class="wrap" markdown="1">
+
+## Teaching and mentoring
+{: #teaching-and-mentoring}
+
+At Toronto Metropolitan University, I supported 300+ students as a teaching assistant in Mechatronics Systems Design, Vibrations and Programming for Mechatronics Engineering. In one lab I designed, students tested a computer vision model in simulation and then deployed it on an edge device.
+
+I’ve mentored 10+ undergraduate and graduate students on research questions, experimental design and technical writing. Their projects have ranged from mapping with heterogeneous robot teams to reconstructing floor plans from Wi-Fi signals.
+
+### Research service and recognition
+{: #service}
+
+I’ve reviewed manuscripts for IEEE Robotics and Automation Letters, Robotics and Autonomous Systems, ICRA, IROS and CASE. I also contributed to successful research proposals through NSERC, the Department of National Defence and Mitacs. My doctoral work was supported by the Queen Elizabeth II Graduate Scholarship and TMU’s Doctoral Research Award.
+
+### Outside the lab
+{: #outside-the-lab}
+
+I volunteer with the Art of Living Foundation and SKY Campus Canada. During the pandemic, I organized daily online breathwork and meditation sessions.
+
+</section>
+</main>
+
+<footer class="site-footer">
+<div class="wrap" markdown="1">
+
+## Contact
+{: #contact}
+
+I’d be glad to hear from research groups and teams working on robot learning, manipulation, 3D perception or multi-robot systems. I’m particularly interested in collaborations that put robots to the test in unfamiliar environments.
+
+[{{ site.author.email }}](mailto:{{ site.author.email }})
+{: .email}
+
+[LinkedIn]({{ site.author.linkedin }}) · [GitHub]({{ site.author.github }}) · [ORCID]({{ site.author.orcid }}) · [Back to top](#ishaan-mehta-phd)
+{: .link-row}
+
 </div>
-
-<div class="column-container">
-  <div class="column"><img src="http://ishaanmht.github.io/files/imgs/grobot1.png" width="125"></div>
-  <div class="column">
-    <p><b>Far-UVC disinfection with robotic mobile manipulator</b>
-    <br>International Symposium on Medical Robotics 2022
-    <br><i>Atlanta, USA</i>
-    <br><a href="https://arxiv.org/abs/2203.01286" target="_blank" rel="noopener noreferrer">Paper</a>. <a href="https://sites.google.com/view/g-robot/g-robot?authuser=0" target="_blank" rel="noopener noreferrer">Project</a>.</p>
-  </div>
-</div>
-
-
-Volunteer Work
-======
-I'm an active volunteer with the Art of Living Foundation, dedicated to promoting breathwork and meditation for stress relief and inner peace. Amidst the COVID-19 pandemic, I initiated daily virtual sessions offering free breathwork and meditation to help individuals combat stress and exhaustion. Further, I actively engage with SKY Campus Canada to promote well being in student community through breathwork and meditation. [Here is some research about the impact of breathwork on stress and wellness.](https://news.yale.edu/2020/07/27/improve-students-mental-health-yale-study-finds-teach-them-breathe?fbclid=IwAR0vZ5zRwuY6jZ7tGrLSy3U2gOhCYi1xAMj6d-oF-_g9mOW8Kn19Bb0M_W0)
-
-Contact
-------
-Feel free to reach out to me for collaborations, guidance for aspiring researchers, or to learn more about breathwork.
+</footer>

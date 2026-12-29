@@ -1,0 +1,22 @@
+---
+layout: default
+---
+<main id="main" class="wrap simple" tabindex="-1">
+  <p class="crumb"><a href="/#publications">All publications</a></p>
+  <h1 class="paper-title">{{ page.title }}</h1>
+  <p>{% include authors.html pub=page %}</p>
+  {%- if page.equal %}<p class="meta">† Equal contribution.</p>{% endif %}
+  <p class="meta">
+    {%- if page.venue %}<em>{{ page.venue }}</em>, {% if page.venue_detail %}{{ page.venue_detail }}, {% endif %}{{ page.year }}{% if page.under_review_at %} · Under review at <em>{{ page.under_review_at }}</em>{% endif %}{% else %}Manuscript under review{% if page.under_review_at %} at <em>{{ page.under_review_at }}</em>{% endif %}{% endif -%}
+  </p>
+  <p>{% if page.paper_url %}<a href="{{ page.paper_url }}">Read the paper</a>{% include pub-links.html pub=page %}{% else %}{% include pub-links.html pub=page bare=true %}{% if page.note %}{% if page.links %} · {% endif %}{{ page.note }}.{% endif %}{% endif %}</p>
+  {%- assign body = content | strip %}
+  {%- if body != "" %}
+  <h2>{{ page.body_heading | default: "Abstract" }}</h2>
+  {{ content }}
+  {%- endif %}
+  {%- if page.paper_url %}
+  <h2>Citation</h2>
+  <p>{{ page.authors | join: ", " }}. “{{ page.title }}.” <em>{{ page.venue }}</em>, {% if page.venue_detail %}{{ page.venue_detail }}, {% endif %}{{ page.year }}.{% if page.doi %} <a href="https://doi.org/{{ page.doi }}">doi:{{ page.doi }}</a>{% elsif page.arxiv %} <a href="https://arxiv.org/abs/{{ page.arxiv }}">arXiv:{{ page.arxiv }}</a>{% endif %}</p>
+  {%- endif %}
+</main>

@@ -1,0 +1,7 @@
+{%- comment -%} Usage: include authors.html pub=doc {%- endcomment -%}
+{%- for a in include.pub.authors -%}
+{%- assign shown = a | replace: " ", "&nbsp;" -%}
+{%- assign mark = "" -%}{%- if include.pub.equal contains a -%}{%- assign mark = "†" -%}{%- endif -%}
+{%- if a == site.author.name -%}<strong>{{ shown }}{{ mark }}</strong>{%- else -%}{{ shown }}{{ mark }}{%- endif -%}
+{%- unless forloop.last -%}, {% endunless -%}
+{%- endfor -%}
