@@ -249,6 +249,7 @@ video.frame { box-shadow: 0 0 0 1px var(--rule); }
   font-weight: 500;
 }
 .video-link:hover .play { background: var(--solid); }
+.punch { padding-left: 12px; border-left: 3px solid var(--link); font-size: 19px; font-weight: 500; line-height: 1.4; }
 figcaption { margin-top: 8px; color: var(--muted); font-size: 15px; line-height: 1.5; }
 .outlook { padding-top: 32px; border-top: 1px solid var(--rule); }
 .outlook h3 { margin-bottom: 12px; }

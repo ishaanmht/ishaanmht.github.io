@@ -56,17 +56,22 @@ I combine robot learning, optimization and 3D perception to tackle these problem
 {: #manipulation}
 
 <figure>
-<video class="frame" controls muted playsinline preload="none" width="960" height="540" poster="/assets/media/rtsp-net-setup1.jpg" aria-label="Side-by-side video of a Franka arm visiting 30 targets on two panels, ordered by RTSP-Net on the left and by the CTSP baseline on the right, with elapsed time shown for each">
-<source src="/assets/media/rtsp-net-setup1.mp4" type="video/mp4">
-<a href="/assets/media/rtsp-net-setup1.mp4">Download the video</a>
+<video class="frame" controls muted playsinline loop data-autoplay preload="none" width="1280" height="718" poster="/assets/media/rtsp-net-bridge.jpg" aria-label="Side-by-side simulation of a robot arm visiting 29 targets on both sides of a bridge-shaped obstacle, sequenced by RTSP-Net on the left and by the CTSP baseline on the right. Each panel traces the arm’s path and counts the targets visited and the path length in radians.">
+<source src="/assets/media/rtsp-net-bridge.mp4" type="video/mp4">
+<a href="/assets/media/rtsp-net-bridge.mp4">Download the video</a>
 </video>
-<figcaption>The same 30 targets, visited in a different order. In this setup, execution time fell from 117 to 92 seconds. The clip plays at 2× speed and ends just before the baseline finishes.</figcaption>
+<figcaption>The same 29 targets in simulation, visited in a different order. RTSP-Net’s path is 56.4 rad. The CTSP baseline’s is 76.6 rad, 36% longer.</figcaption>
 </figure>
 <div class="row-body" markdown="1">
 
+Up to **27% shorter paths**, found up to **43× faster** than the baseline.
+{: .punch}
+
 A target can be close to a robot’s gripper yet require a long detour around an obstacle. I developed **RTSP-Net** to use the geometry of the scene to choose both the order in which an arm visits targets and the joint configuration it uses at each one.
 
-On a Franka arm visiting 30 targets, RTSP-Net cut execution time from 117 to 92 seconds in one setup and from 116 to 91 seconds in another, compared with the CTSP baseline. In simulation, we also tested the trained model on three new types of environments without retraining.
+In simulation, RTSP-Net shortened paths by up to 27% in the kinds of environments it trained on, and by up to 19% in three new types of environments without retraining. With GPU acceleration, it selected configurations and generated a sequence for up to 500 targets in under a second, up to 43× faster than the baseline.
+
+On a Franka arm visiting 30 targets, RTSP-Net cut execution time from 117 to 92 seconds in one setup and from 116 to 91 seconds in another, compared with the CTSP baseline.
 
 [Preprint](https://arxiv.org/abs/2612.34494) · [Hardware demonstration](https://sites.google.com/view/rtsp-net/)
 {: .link-row}

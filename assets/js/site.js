@@ -1,4 +1,4 @@
-// Everything on the page works without this file. It adds three conveniences.
+// Everything on the page works without this file. It adds four conveniences.
 
 // Close the small-screen menu after a choice, on Escape and on an outside click.
 const menu = document.querySelector('.menu');
@@ -50,3 +50,13 @@ toggles.forEach((button) => button.addEventListener('click', () => {
 }));
 systemDark.addEventListener('change', showTheme);
 showTheme();
+
+// Looping clips play while they are on screen, like a GIF, unless the visitor prefers reduced motion.
+const clips = document.querySelectorAll('video[data-autoplay]');
+if (clips.length && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const watch = new IntersectionObserver((entries) => entries.forEach((entry) => {
+    if (entry.isIntersecting) entry.target.play().catch(() => {});
+    else entry.target.pause();
+  }), { threshold: 0.5 });
+  clips.forEach((clip) => watch.observe(clip));
+}
