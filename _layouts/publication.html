@@ -9,7 +9,7 @@ layout: default
   <p class="meta">
     {%- if page.venue %}<em>{{ page.venue }}</em>, {% if page.venue_detail %}{{ page.venue_detail }}, {% endif %}{{ page.year }}{% if page.under_review_at %} · Under review at <em>{{ page.under_review_at }}</em>{% endif %}{% else %}Manuscript under review{% if page.under_review_at %} at <em>{{ page.under_review_at }}</em>{% endif %}{% endif -%}
   </p>
-  <p>{% if page.paper_url %}<a href="{{ page.paper_url }}">Read the paper</a>{% include pub-links.html pub=page %}{% else %}{% include pub-links.html pub=page bare=true %}{% if page.note %}{% if page.links %} · {% endif %}{{ page.note }}.{% endif %}{% endif %}</p>
+  <p>{% include pub-links.html pub=page %}{% unless page.paper_url %}{% if page.note %}{% if page.links %} · {% endif %}{{ page.note }}.{% endif %}{% endunless %}</p>
   {%- assign body = content | strip %}
   {%- if body != "" %}
   <h2>{{ page.body_heading | default: "Abstract" }}</h2>

@@ -6,9 +6,12 @@
     <p class="pub-title">{% if pub.paper_url %}<a href="{{ pub.paper_url }}">{{ pub.title }}</a>{% else %}{{ pub.title }}{% endif %}</p>
     <p class="pub-authors">{% include authors.html pub=pub %}</p>
     {%- if pub.venue %}
-    <p class="pub-venue"><span class="venue"><em>{{ pub.venue }}</em>, {% if pub.venue_detail %}{{ pub.venue_detail }}, {% endif %}{{ pub.year }}</span>{% if pub.under_review_at %} · Under review at <em>{{ pub.under_review_at }}</em>{% endif %}{% include pub-links.html pub=pub %}{% if pub.note %} · {{ pub.note }}{% endif %}</p>
+    <p class="pub-venue"><span class="venue"><em>{{ pub.venue }}</em>, {% if pub.venue_detail %}{{ pub.venue_detail }}, {% endif %}{{ pub.year }}</span>{% if pub.under_review_at %} · Under review at <em>{{ pub.under_review_at }}</em>{% endif %}{% if pub.note %} · {{ pub.note }}{% endif %}</p>
     {%- else %}
-    <p class="pub-venue">Under review{% if pub.under_review_at %} at <em>{{ pub.under_review_at }}</em>{% endif %}{% include pub-links.html pub=pub %}{% if pub.equal %} · † Equal contribution{% endif %}{% if pub.note %} · {{ pub.note }}{% endif %}</p>
+    <p class="pub-venue">Under review{% if pub.under_review_at %} at <em>{{ pub.under_review_at }}</em>{% endif %}{% if pub.equal %} · † Equal contribution{% endif %}{% if pub.note %} · {{ pub.note }}{% endif %}</p>
+    {%- endif %}
+    {%- if pub.paper_url or pub.links %}
+    <p class="pub-links">{% include pub-links.html pub=pub %}</p>
     {%- endif %}
   </li>
 {%- endfor %}

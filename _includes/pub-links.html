@@ -1,2 +1,5 @@
-{%- comment -%} Open manuscript, project page and so on, each preceded by a separator {%- endcomment -%}
-{%- for l in include.pub.links %}{% unless include.bare and forloop.first %}{{ " " }}{% endunless %}<span class="pub-link">{% unless include.bare and forloop.first %}· {% endunless %}<a href="{{ l.url }}" aria-label="{{ l.label }}: {{ include.pub.title | escape }}">{{ l.label }}</a></span>{% endfor -%}
+{%- comment -%} Paper, Project, Code, separated by dots. Adds a Paper link to paper_url when the record lists none. {%- endcomment -%}
+{%- assign own_paper = include.pub.links | where: "label", "Paper" | size -%}
+{%- assign n = 0 -%}
+{%- if own_paper == 0 and include.pub.paper_url -%}{%- assign n = 1 -%}<span class="pub-link"><a href="{{ include.pub.paper_url }}" aria-label="Paper: {{ include.pub.title | escape }}">Paper</a></span>{%- endif -%}
+{%- for l in include.pub.links %}{% if n > 0 %}{{ " " }}{% endif %}<span class="pub-link">{% if n > 0 %}· {% endif %}<a href="{{ l.url }}" aria-label="{{ l.label }}: {{ include.pub.title | escape }}">{{ l.label }}</a></span>{% assign n = n | plus: 1 %}{% endfor -%}

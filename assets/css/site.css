@@ -261,9 +261,9 @@ figcaption { margin-top: 8px; color: var(--muted); font-size: 15px; line-height:
 .pubs li + li { margin-top: 20px; }
 .pubs p { max-width: none; margin: 0; }
 .pub-title { font-weight: 650; line-height: 1.4; text-wrap: pretty; }
-.pubs .pub-authors, .pubs .pub-venue { margin-top: 3px; font-size: 16px; line-height: 1.5; }
+.pubs .pub-authors, .pubs .pub-venue, .pubs .pub-links { margin-top: 3px; font-size: 16px; line-height: 1.5; }
 .pub-venue { color: var(--muted); }
-.pub-venue a { display: inline-block; padding-block: 2px; }
+.pub-venue a, .pub-links a { display: inline-block; padding-block: 2px; }
 .pub-link { white-space: nowrap; } /* keeps each separator with its link */
 
 /* Experience */
