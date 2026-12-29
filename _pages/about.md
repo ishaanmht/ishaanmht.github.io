@@ -58,20 +58,15 @@ As a Machine Learning Associate at the [Vector Institute](https://vectorinstitut
 {: #manipulation}
 
 <figure>
-<video class="frame" controls muted playsinline loop data-autoplay preload="none" width="1280" height="718" poster="/assets/media/rtsp-net-bridge.jpg" aria-label="Side-by-side simulation of a robot arm visiting 29 targets on both sides of a bridge-shaped obstacle, sequenced by RTSP-Net on the left and by the CTSP baseline on the right. Each panel traces the arm’s path and counts the targets visited and the path length.">
+<video class="frame" controls muted playsinline loop data-autoplay preload="none" width="1280" height="718" poster="/assets/media/rtsp-net-bridge.jpg" aria-label="Side-by-side simulation of a robot arm visiting 30 targets on both sides of a bridge-shaped obstacle, sequenced by RTSP-Net on the left and by the CTSP baseline on the right. Each panel traces the arm’s path and counts the targets visited and the path length.">
 <source src="/assets/media/rtsp-net-bridge.mp4" type="video/mp4">
 <a href="/assets/media/rtsp-net-bridge.mp4">Download the video</a>
 </video>
-<figcaption>The same 29 targets in simulation, visited in a different order. The CTSP baseline’s path is 36% longer.</figcaption>
+<figcaption>The same 30 targets in simulation, visited in a different order. The CTSP baseline’s path is 36% longer.</figcaption>
 </figure>
 <div class="row-body" markdown="1">
 
-In simulation, up to **27% shorter paths**, found up to **43× faster** than the baseline.
-{: .punch}
-
-A target can be close to a robot’s gripper yet require a long detour around an obstacle. I developed **RTSP-Net** to use the geometry of the scene to choose both the order in which an arm visits targets and the joint configuration it uses at each one.
-
-It also shortened paths by up to 19% in three types of environments it never trained on. With GPU acceleration, it selects configurations and generates a sequence for up to 500 targets in under a second.
+A target can be close to a robot’s gripper yet require a long detour around an obstacle. I developed **RTSP-Net** to use the geometry of the scene to choose both the order in which an arm visits targets and the joint configuration it uses at each one. In simulation, it found paths up to 27% shorter, up to 43× faster than the baseline.
 
 [Preprint](https://arxiv.org/abs/2612.34494) · [Hardware demonstration](https://sites.google.com/view/rtsp-net/)
 {: .link-row}
@@ -121,7 +116,7 @@ I also co-led **PeerSplat**, which lets robots build a shared map even when they
 
 A service robot can spend longer on one task to improve the quality of its work, but that leaves less time for the next task. I developed **M³RS** to make this trade-off explicit. The planner assigns tasks to robots, chooses routes and selects a service level for each task while respecting deadlines and battery limits.
 
-In synthetic case studies, M³RS improved on standard task allocation by 3–46% across mission metrics. A clustering-based column generation algorithm then cut computation time by 60% while matching or improving on the baseline solver’s solutions.
+In synthetic case studies, M³RS improved mission metrics by up to 46% over standard task allocation. A clustering-based column generation algorithm then cut computation time by 60% while matching or improving on the baseline solver’s solutions.
 
 We also tested the approach on simulated and physical robots. In one demonstration, two robots divided the work of disinfecting six tables and adjusted the time spent at each one to meet the mission objective.
 
