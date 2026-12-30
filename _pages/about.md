@@ -179,7 +179,7 @@ For example, if one robot finds a blocked corridor, it could send a small map up
 May–December 2026 · Part-time
 {: .entry-date}
 
-I built a pipeline that combines vision-language models, diffusion models and driving policies to generate and validate traffic scenarios for repeatable tests of autonomous vehicles.
+I developed an agentic scenario generation pipeline using vision-language models (VLMs) to translate natural language descriptions and map context into realistic driving scenarios for edge-case testing of advanced driver-assistance systems (ADAS) and autonomous vehicles.
 
 </div>
 <div class="entry" markdown="1">
