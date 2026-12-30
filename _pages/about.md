@@ -25,7 +25,6 @@ My goal is to build robots and robot teams that work reliably in unfamiliar envi
 {: .goal}
 
 <ul class="links">
-<li><a href="/files/Ishaan_Mehta_Academic_CV.pdf">Academic CV</a></li>
 <li><a href="/files/Ishaan_Mehta_Resume.pdf">Résumé</a></li>
 <li><a href="{{ site.author.scholar }}">Google Scholar</a></li>
 <li><a href="{{ site.author.github }}">GitHub</a></li>

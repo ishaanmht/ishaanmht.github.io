@@ -53,10 +53,6 @@ defaults:
       layout: publication
   # Kept reachable, but not advertised to search engines.
   - scope:
-      path: "files/Mehta_Ishaan_CV.pdf"
-    values:
-      sitemap: false
-  - scope:
       path: "files/Mehta_Ishaan_Resume_.pdf"
     values:
       sitemap: false

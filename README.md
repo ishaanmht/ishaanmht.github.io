@@ -8,7 +8,7 @@ Single-page academic site, built by GitHub Pages with Jekyll.
 | A paper | its file in `_publications/` |
 | Styles | `assets/css/site.css` |
 | Colours | the variables at the top of `assets/css/site.css`. The dark values are listed twice (system setting and header switch); change both |
-| CV and résumé | replace the PDFs in `files/` (keep the names; `Mehta_Ishaan_*.pdf` are copies that keep old links working) |
+| Résumé | replace the PDFs in `files/` (keep the names; `Mehta_Ishaan_Resume_.pdf` is a copy that keeps old links working). The academic CV is not published. |
 
 ## Adding a paper
 
