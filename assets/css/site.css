@@ -283,12 +283,6 @@ h3#education ~ .entry + .entry { margin-top: 12px; }
 .site-footer h2 { margin-bottom: 16px; }
 .email { font-size: 20px; font-weight: 500; }
 
-/* Visitor flags, below the last box on every page. The negative margin closes the
-   40px that the footer or main leaves at the end of the page. */
-.visitors { margin-block: -24px 40px; padding-inline: var(--pad); color: var(--muted); font-size: 14px; }
-.visitors a { display: inline-block; margin-top: 6px; }
-.visitors img { display: block; max-width: 100%; height: auto; border-radius: 4px; }
-
 /* Paper, résumé and error pages */
 main.simple { margin-block: var(--gap) 40px; }
 .simple h1 { margin-bottom: 16px; }
@@ -340,6 +334,6 @@ main.simple { margin-block: var(--gap) 40px; }
     --canvas: #fff; --bg: #fff; --text: #000; --muted: #333; --link: #000; --rule: #ccc; --tint: #fff;
     color-scheme: light;
   }
-  .site-header, .skip-link, .play, .visitors { display: none; }
+  .site-header, .skip-link, .play { display: none; }
   main > section, main.simple, .site-footer > .wrap { padding-inline: 0; border: 0; }
 }

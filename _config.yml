@@ -17,13 +17,6 @@ author:
   linkedin : "https://www.linkedin.com/in/ishaanmht/"
   orcid    : "https://orcid.org/0000-0003-4243-9778"
 
-# Visitor flags at the bottom of every page (_includes/visitors.html).
-# Create a counter at https://flagcounter.com and copy two things from the code it gives you:
-# the ID after "/count2/" and the server before ".flagcounter.com". With no ID, nothing is shown.
-flagcounter:
-  id     : "qLVk"
-  server : "s05"
-
 include:
   - _pages
 exclude:
