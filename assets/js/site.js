@@ -35,10 +35,19 @@ const root = document.documentElement;
 const systemDark = matchMedia('(prefers-color-scheme: dark)');
 const toggles = document.querySelectorAll('.theme-toggle');
 const theme = () => root.dataset.theme || (systemDark.matches ? 'dark' : 'light');
-const showTheme = () => toggles.forEach((button) => {
-  button.hidden = false;
-  button.querySelector('.theme-label').textContent = theme() === 'dark' ? 'Light theme' : 'Dark theme';
-});
+// The visitor flags are an image with fixed colours: its dark version follows the system
+// setting on its own, and is forced on or off here when the switch overrides the system.
+const darkFlags = document.querySelector('.visitors source');
+const showTheme = () => {
+  toggles.forEach((button) => {
+    button.hidden = false;
+    button.querySelector('.theme-label').textContent = theme() === 'dark' ? 'Light theme' : 'Dark theme';
+  });
+  if (darkFlags) {
+    const media = !root.dataset.theme ? '(prefers-color-scheme: dark)' : theme() === 'dark' ? 'all' : 'not all';
+    if (darkFlags.media !== media) darkFlags.media = media;
+  }
+};
 toggles.forEach((button) => button.addEventListener('click', () => {
   const next = theme() === 'dark' ? 'light' : 'dark';
   const matchesSystem = next === (systemDark.matches ? 'dark' : 'light');
